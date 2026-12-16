@@ -208,6 +208,8 @@ jobs:
           if [ "$TOTAL" -eq 0 ]; then STATUS=failed; SUMMARY="No valid cookie"; elif [ "$FAIL" -gt 0 ]; then STATUS=failed; SUMMARY="${OK} ok, ${FAIL} fail"; else STATUS=success; SUMMARY="All ${OK} accounts success"; fi
           echo "overall_status=$STATUS" >> "$GITHUB_OUTPUT"
           echo "summary=$SUMMARY" >> "$GITHUB_OUTPUT"
+          echo "Check-in result: $STATUS ($SUMMARY)"
+          for d in "${DETAILS[@]}"; do echo "$d"; done
           {
             echo "# Ikuuu Checkin"
             echo "- status: $STATUS"
