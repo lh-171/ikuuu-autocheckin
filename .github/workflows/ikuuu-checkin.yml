@@ -175,10 +175,10 @@ jobs:
             elif printf '%s' "$MSG" | grep -Eiq '登录|login|失效|过期|expired|invalid|unauthorized|token|认证|auth'; then
               failure_reason="Cookie可能失效: ${MSG}"
             # 4. 空响应或无意义响应
-            elif [ -z "$MSG" ] || [ "$MSG" = "{}" ]; then
+            elif [ "$RET" != "1" ] && { [ -z "$MSG" ] || [ "$MSG" = "{}" ]; }; then
               failure_reason="空响应或无效响应"
-            # 5. ret==1 且包含流量信息 -> 成功
-            elif [ "$RET" = "1" ] && printf '%s' "$MSG" | grep -Eq 'MB|GB|流量|traffic'; then
+            # 5. ret==1 -> 成功
+            elif [ "$RET" = "1" ]; then
               is_success=1
             # 6. 消息明确显示已签到（今日已签过） -> 成功
             elif printf '%s' "$MSG" | grep -Eq '已签到|已经签到|似乎已经签到|checked.*today'; then
